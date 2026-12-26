@@ -307,15 +307,15 @@ $('#devs').addEventListener('click',async e=>{
   }catch(err){msg('#cMsg',err.message)}
   b.disabled=false;b.innerHTML=old;
 });
-/* Téléphone et TV : téléchargement direct depuis GitHub (dépôt Aqmar3070/aquila-streaming).
+/* Téléphone, TV et Windows : téléchargement direct depuis GitHub (dépôt Aqmar3070/aquila-streaming).
    Pour une nouvelle version, remplacer le fichier dans le dépôt (même nom) et mettre à jour version et size ici. */
 const GH={
  android:{url:'https://github.com/Aqmar3070/aquila-streaming/raw/main/Aquila-Streaming-Mobile.apk',version:'1.7.7',size:746454},
- tv:{url:'https://github.com/Aqmar3070/aquila-streaming/raw/main/Aquila-Streaming-TV.apk',version:'1.7.7',size:750550}
+ tv:{url:'https://github.com/Aqmar3070/aquila-streaming/raw/main/Aquila-Streaming-TV.apk',version:'1.7.7',size:750550},
+ pc:{url:'https://github.com/Aqmar3070/aquila-streaming/releases/latest/download/Aquila-Test24-Continu-Windows-x64.exe',version:'1.7.7',size:159009569} /* Windows : fichier joint à la version publiée (Releases), trop gros pour le dépôt */
 };
-/* Ordinateur : fichier posé à côté de cette page, s'il existe */
 let availableLocal=[];
-const STATIC={pc:'aquila-windows.exe'};
+const STATIC={};
 async function staticBuilds(){
   const out=Object.entries(GH).map(([p,g])=>({platform:p,version:g.version,size_bytes:g.size,static:g.url,gh:true}));
   await Promise.all(Object.entries(STATIC).map(async([p,f])=>{
@@ -345,7 +345,7 @@ async function loadCatalog(){
    const prev=chosen.get(x.platform);
    if(!prev||versionDiff(x.version,prev.version)>=0)chosen.set(x.platform,x);
   }
-  if(id===AQUILA)for(const x of local)if(x.gh)chosen.set(x.platform,x); /* téléphone et TV : toujours GitHub */
+  if(id===AQUILA)for(const x of local)if(x.gh)chosen.set(x.platform,x); /* téléphone, TV et Windows : toujours GitHub */
   return {id,name:app?.name||'Aquila Streaming',builds:[...chosen.values()]};
  };
  appSel=select();if(appSel)drawDevs();
